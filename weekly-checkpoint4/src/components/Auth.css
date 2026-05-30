@@ -1,0 +1,466 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Auth.css — Light Blue + Mint | Glassmorphism + Animations
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── CSS Variables ─────────────────────────────────────────────────────────── */
+:root {
+  --blue-light:   #e0f2fe;
+  --blue-mid:     #7dd3fc;
+  --blue-main:    #38bdf8;
+  --blue-dark:    #0284c7;
+  --mint-light:   #d1fae5;
+  --mint-main:    #34d399;
+  --mint-dark:    #059669;
+  --coral:        #fb7185;
+  --white:        #ffffff;
+  --glass-bg:     rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --text-dark:    #0f3460;
+  --text-mid:     #1e6091;
+  --text-soft:    #64a3c0;
+  --shadow-blue:  0 8px 32px rgba(56, 189, 248, 0.25);
+  --shadow-card:  0 24px 64px rgba(14, 116, 144, 0.18);
+}
+
+/* ── Body + Animated Background ────────────────────────────────────────────── */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f7ff 0%, #b3e8ff 30%, #d1fae5 70%, #a7f3d0 100%);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Floating bubbles background */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  animation: floatBubble 12s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(56,189,248,0.18) 0%, transparent 70%);
+  top: -100px;
+  left: -100px;
+  animation-duration: 10s;
+}
+
+body::after {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(52,211,153,0.15) 0%, transparent 70%);
+  bottom: -150px;
+  right: -100px;
+  animation-duration: 14s;
+  animation-delay: -4s;
+}
+
+@keyframes floatBubble {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -30px) scale(1.05); }
+  66%       { transform: translate(-20px, 20px) scale(0.97); }
+}
+
+/* Extra decorative circles */
+.auth-container::before {
+  content: '';
+  position: fixed;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125,211,252,0.2) 0%, transparent 70%);
+  top: 40%;
+  left: 5%;
+  animation: floatBubble 16s ease-in-out infinite;
+  animation-delay: -6s;
+  pointer-events: none;
+}
+
+/* ── Page Layout ───────────────────────────────────────────────────────────── */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 30px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Card — Glassmorphism ──────────────────────────────────────────────────── */
+.auth-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  padding: 44px 40px;
+  width: 100%;
+  max-width: 460px;
+  position: relative;
+  overflow: hidden;
+
+  /* Slide-up animation on load */
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Card top shimmer line */
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue-main), var(--mint-main), var(--blue-main));
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+.dashboard-card {
+  max-width: 500px;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+.auth-header {
+  text-align: center;
+  margin-bottom: 32px;
+  animation: fadeInDown 0.5s ease both;
+  animation-delay: 0.2s;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.auth-header h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.auth-header p {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Form ──────────────────────────────────────────────────────────────────── */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Staggered form group animation */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: fadeInUp 0.5s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.form-group:nth-child(1) { animation-delay: 0.25s; }
+.form-group:nth-child(2) { animation-delay: 0.32s; }
+.form-group:nth-child(3) { animation-delay: 0.39s; }
+.form-group:nth-child(4) { animation-delay: 0.46s; }
+.form-group:nth-child(5) { animation-delay: 0.53s; }
+.form-group:nth-child(6) { animation-delay: 0.60s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* ── Inputs ────────────────────────────────────────────────────────────────── */
+.form-group input,
+.form-group select {
+  padding: 13px 16px;
+  border: 1.5px solid rgba(56, 189, 248, 0.3);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-dark);
+  background: rgba(255, 255, 255, 0.7);
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.form-group input::placeholder {
+  color: var(--text-soft);
+  font-weight: 400;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--blue-main);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15),
+              0 4px 16px rgba(56, 189, 248, 0.12);
+  transform: translateY(-1px);
+}
+
+.form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2338bdf8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+/* ── Alerts ────────────────────────────────────────────────────────────────── */
+.alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  animation: alertPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.alert-error {
+  background: rgba(251, 113, 133, 0.12);
+  color: #be123c;
+  border: 1px solid rgba(251, 113, 133, 0.35);
+}
+
+.alert-success {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--mint-dark);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+@keyframes alertPop {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Primary Button ────────────────────────────────────────────────────────── */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--blue-main) 0%, var(--mint-main) 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  margin-top: 6px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: fadeInUp 0.5s ease both;
+  animation-delay: 0.65s;
+  animation-fill-mode: forwards;
+  opacity: 0;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.45),
+              0 4px 12px rgba(52, 211, 153, 0.3);
+}
+
+.btn-primary:hover:not(:disabled)::after {
+  opacity: 1;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0px) scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Loading pulse */
+.btn-primary:disabled {
+  animation: pulse 1.5s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 0.9; }
+}
+
+/* ── Danger Button ─────────────────────────────────────────────────────────── */
+.btn-danger {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(244, 63, 94, 0.4);
+}
+
+.btn-danger:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ── Footer Link ───────────────────────────────────────────────────────────── */
+.auth-footer {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  animation: fadeInUp 0.5s ease both;
+  animation-delay: 0.72s;
+  animation-fill-mode: forwards;
+  opacity: 0;
+}
+
+.auth-footer a {
+  color: var(--blue-dark);
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+}
+
+.auth-footer a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue-main), var(--mint-main));
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.auth-footer a:hover::after {
+  width: 100%;
+}
+
+/* ── Dashboard User Info ───────────────────────────────────────────────────── */
+.user-info {
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.6) 0%, rgba(209, 250, 229, 0.6) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 16px;
+  padding: 8px 4px;
+  margin-bottom: 4px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+  transition: background 0.2s ease;
+  border-radius: 10px;
+  animation: fadeInUp 0.4s ease both;
+  animation-fill-mode: forwards;
+  opacity: 0;
+}
+
+.info-row:nth-child(1) { animation-delay: 0.3s; }
+.info-row:nth-child(2) { animation-delay: 0.38s; }
+.info-row:nth-child(3) { animation-delay: 0.46s; }
+.info-row:nth-child(4) { animation-delay: 0.54s; }
+.info-row:nth-child(5) { animation-delay: 0.62s; }
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.info-label {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.info-value {
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* ── Badge on Student ID ───────────────────────────────────────────────────── */
+.info-row:first-child .info-value {
+  background: linear-gradient(135deg, var(--blue-main), var(--mint-main));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}

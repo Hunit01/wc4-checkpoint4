@@ -1,0 +1,16 @@
+{
+  "name": "School Students Registration",
+  "short_name": "SchoolReg",
+  "description": "Student registration and secure login portal with JWT authentication",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e0f2fe",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
